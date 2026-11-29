@@ -1229,3 +1229,63 @@ footer p {
     padding-block: 20px;
   }
 }
+
+/* =========================================
+   HERO PROFILE PHOTO AND RESPONSIVE LAYOUT
+========================================= */
+
+.hero-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-photo {
+  width: 100%;
+  max-width: 260px;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(16, 35, 31, 0.14);
+  background: #e8eeeb;
+  aspect-ratio: 4 / 5;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* Mobile and tablet layout */
+@media (max-width: 768px) {
+  .hero-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-photo {
+    width: 190px;
+    max-width: 100%;
+    justify-self: start;
+    grid-row: 1;
+  }
+
+  .hero-copy {
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-photo {
+    width: 165px;
+  }
+}
