@@ -247,196 +247,315 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="sec-head">
-        <span class="sec-num" aria-hidden="true">01</span>
-        <h2 id="projects-title">Selected Projects</h2>
-      </div>
-      <p class="section-intro">
-        Selected implementation projects across systems simulation, cloud services, visualisation,
-        cybersecurity and database engineering.
+   
+<!-- PROJECTS -->
+<section id="projects" aria-labelledby="projects-title">
+  <div class="sec-head">
+    <span class="sec-num" aria-hidden="true">01</span>
+    <h2 id="projects-title">Selected Projects</h2>
+  </div>
+
+  <p class="section-intro">
+    Engineering projects exploring computer systems, distributed request processing,
+    cloud infrastructure, cybersecurity, database systems and applied computing.
+  </p>
+
+  <!-- FLAGSHIP PROJECT -->
+  <article class="project-card featured-project">
+    <p class="project-category">01 / Flagship · Computer Systems · Performance Evaluation</p>
+
+    <div class="project-top">
+      <h3>CloudTrace Lab: Discrete-Event Microservice Simulator</h3>
+      <a href="https://github.com/nisar-ai/cloudtrace-lab"
+         target="_blank" rel="noopener noreferrer" class="proj-link">
+        Source code ↗
+      </a>
+    </div>
+
+    <p class="project-subtitle">
+      Reproducible simulation of microservice request flows and tail latency
+    </p>
+
+    <p class="proj-desc">
+      Independently designed and implemented a configurable discrete-event simulator
+      to investigate how request arrivals, finite service capacity, queueing, failures
+      and retries influence end-to-end service latency.
+    </p>
+
+    <ul class="detail-list">
+      <li>Modelled request arrivals, finite-capacity services, queues, simulated failures and retries using exponential backoff and jitter.</li>
+      <li>Implemented seeded, reproducible experiments with request-level and service-level CSV traces.</li>
+      <li>Evaluated mean and p50/p95/p99 latency, success rate, service utilisation, queue wait and bottlenecks.</li>
+      <li>Developed an interactive interface and visualisations for exploring workload and capacity configurations.</li>
+    </ul>
+
+    <div class="result-panel">
+      <h4>Example simulation output</h4>
+      <p class="result-context">
+        One documented experiment involving 300 simulated requests.
+        Results represent model output, not measurements from a production cloud system.
       </p>
 
-      <article class="project-card featured-project">
-        <p class="project-category">Flagship project · Computer systems · Performance evaluation</p>
-        <div class="project-top">
-          <h3>CloudTrace Lab: Discrete-Event Microservice Simulator</h3>
-          <a href="https://github.com/nisar-ai/cloudtrace-lab" target="_blank" rel="noopener noreferrer" class="proj-link">Source code ↗</a>
-        </div>
-        <p class="project-subtitle">Configurable simulation of microservice request flows</p>
-        <p class="proj-desc">
-          Independently designed and implemented a configurable discrete-event simulator for studying how request
-          arrivals, finite service capacity, queueing, simulated failures and retries influence end-to-end latency.
-        </p>
-        <ul class="detail-list">
-          <li>Modelled request arrivals, finite-capacity services, queues, simulated failures and retries using exponential backoff and jitter.</li>
-          <li>Implemented seeded, reproducible experiments with request- and service-level CSV trace export.</li>
-          <li>Analysed mean and p50/p95/p99 latency, success rate, utilisation, queue wait and service bottlenecks.</li>
-          <li>Built an interactive interface and visualisations to explore workload and capacity settings.</li>
-        </ul>
-        <div class="result-panel">
-          <h4>Example simulation output</h4>
-          <p class="result-context">
-            One documented run with 300 simulated requests. These are outputs from the simulation model,
-            not measurements from a live cloud deployment.
-          </p>
-          <div class="table-wrap" role="region" aria-label="CloudTrace Lab example results" tabindex="0">
-            <table>
-              <caption>Single-run outputs; not a comparative benchmark.</caption>
-              <thead><tr><th scope="col">Metric</th><th scope="col">Reported value</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Successful requests</th><td>298 / 300 (99.3%)</td></tr>
-                <tr><th scope="row">p50 latency</th><td>3.32 s</td></tr>
-                <tr><th scope="row">p95 latency</th><td>6.05 s</td></tr>
-                <tr><th scope="row">p99 latency</th><td>6.26 s</td></tr>
-                <tr><th scope="row">Requests needing multiple attempts</th><td>24</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="scope-note">
-            These results illustrate behaviour within the configured simulation. They do not claim improvement
-            over a baseline or performance in a production environment.
-          </p>
-        </div>
-        <div class="chip-row" aria-label="CloudTrace Lab technologies">
-          <span class="chip">Python</span><span class="chip">Gradio</span><span class="chip">NumPy</span>
-          <span class="chip">Pandas</span><span class="chip">Plotly</span><span class="chip">Hugging Face Spaces</span>
-        </div>
-      </article>
-
-      <article class="project-card featured-project">
-        <p class="project-category">Serverless systems · Request admission · Traffic simulation</p>
-        <div class="project-top">
-          <h3>Token Bucket Rate Limiter with Live Traffic Simulator</h3>
-        </div>
-        <p class="proj-desc">
-          Built a serverless token-bucket rate-limiting API to demonstrate token refill, burst handling,
-          request admission and HTTP 429 responses. The implementation was produced with AI coding assistance
-          and reviewed against expected behaviour.
-        </p>
-        <ul class="detail-list">
-          <li>Implemented token refill and burst handling for incoming requests.</li>
-          <li>Built a live traffic simulator with throttling visualisation and timestamped event logs.</li>
-          <li>Deployed through Netlify Functions and Git-based continuous deployment.</li>
-        </ul>
-        <p class="scope-note standalone-note">
-          Scope: a rate-limiting demonstration, not a claim of globally consistent enforcement across
-          independent serverless instances.
-        </p>
-        <div class="chip-row">
-          <span class="chip">JavaScript (AI-assisted)</span><span class="chip">Netlify Functions</span>
-          <span class="chip">Serverless</span><span class="chip">REST APIs</span><span class="chip">HTTP 429</span>
-        </div>
-      </article>
-
-      <article class="project-card featured-project">
-        <p class="project-category">Cybersecurity awareness · Multilingual analysis · Visual computing</p>
-        <div class="project-top">
-          <h3>ScamShield AI: Multilingual Cybersecurity Awareness Platform</h3>
-          <a href="https://github.com/nisar-ai/ScamShield-AI" target="_blank" rel="noopener noreferrer" class="proj-link">Source code ↗</a>
-        </div>
-        <p class="proj-desc">
-          Developed a Flask platform that analyses suspicious messages, URLs and QR codes using rule-based NLP
-          and heuristic threat detection for English and Roman Urdu, returning explainable risk assessments and
-          safety recommendations.
-        </p>
-        <ul class="detail-list">
-          <li>Implemented passive URL inspection that flags suspicious URL structures without visiting the target site.</li>
-          <li>Added local QR decoding with OpenCV, followed by risk analysis of the decoded destination URL.</li>
-          <li>Built a persistent analytics dashboard with risk distribution, usage statistics, seven-day activity trends and analysis history.</li>
-          <li>Used SQLite for persistence; PostgreSQL (Neon) migration is in progress.</li>
-          <li>Applied input validation and wrote 64 automated tests, all passing.</li>
-        </ul>
-        <p class="scope-note standalone-note">
-          Developed and tested in a local environment; public deployment is not currently claimed.
-        </p>
-        <div class="chip-row">
-          <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQLite</span>
-          <span class="chip">PostgreSQL</span><span class="chip">OpenCV</span><span class="chip">Chart.js</span>
-          <span class="chip">Bootstrap 5</span><span class="chip">Automated testing</span>
-        </div>
-      </article>
-
-      <article class="project-card featured-project">
-        <p class="project-category">Database systems · Relational modelling · Web application</p>
-        <div class="project-top"><h3>MediTrack: Hospital Management System</h3></div>
-        <p class="project-subtitle">University database project</p>
-        <p class="proj-desc">
-          Designed a relational hospital-management database and developed a Flask application for managing
-          patient and hospital workflows.
-        </p>
-        <ul class="detail-list">
-          <li>Designed 15 interconnected Oracle tables with constraints and foreign-key relationships.</li>
-          <li>Used views, stored procedures, functions and triggers to support data integrity and database operations.</li>
-          <li>Integrated Flask with Oracle Database 21c XE through the python-oracledb driver.</li>
-          <li>Implemented patient, doctor, appointment, prescription, medicine inventory, ward, admission and billing workflows.</li>
-          <li>Added password hashing, Flask sessions, administrator-controlled accounts, role-based access restrictions and CSRF protection for form submissions.</li>
-          <li>Performed database backup and export using Oracle Data Pump.</li>
-        </ul>
-        <p class="scope-note standalone-note">University project developed and tested locally; not presented as a deployed hospital production system.</p>
-        <div class="chip-row">
-          <span class="chip">Oracle Database 21c XE</span><span class="chip">Oracle SQL</span>
-          <span class="chip">PL/SQL</span><span class="chip">Flask</span><span class="chip">python-oracledb</span>
-          <span class="chip">Bootstrap 5.3</span><span class="chip">CSRF protection</span>
-        </div>
-      </article>
-
-      <article class="project-card featured-project">
-        <p class="project-category">Database systems · SQL learning · Transaction management</p>
-        <div class="project-top"><h3>UniCore: Interactive Oracle SQL Learning Platform</h3></div>
-        <p class="project-subtitle">University project</p>
-        <p class="proj-desc">
-          Developed a Flask application integrated with Oracle Database 21c XE that lets students practise
-          Oracle SQL through a browser-based query console.
-        </p>
-        <ul class="detail-list">
-          <li>Supported SELECT, INSERT, UPDATE, DELETE, DDL, COMMIT, ROLLBACK and SAVEPOINT operations.</li>
-          <li>Implemented persistent database connections for multi-statement transaction management.</li>
-          <li>Added query validation to restrict selected administrative operations, dynamic result tables, affected-row reporting and SQL error handling.</li>
-          <li>Built a university dashboard with student, course, department and instructor statistics, plus student record management.</li>
-        </ul>
-        <div class="chip-row">
-          <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Oracle Database 21c XE</span>
-          <span class="chip">Oracle SQL</span><span class="chip">Transactions</span>
-        </div>
-      </article>
-
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>UniBot Next</h3>
-          <p class="proj-desc">AI-assisted university admissions chatbot with server-side API handling.</p>
-          <div class="chip-row"><span class="chip">Next.js</span><span class="chip">Groq API</span><span class="chip">React</span><span class="chip">Tailwind CSS</span></div>
-        </article>
-        <article class="project-card in-progress">
-          <p class="progress-label">In development</p>
-          <h3>GlobalVisa Flow</h3>
-          <p class="proj-desc">Visa-planning application with document checklists and cost/timeline estimates; currently in development.</p>
-          <div class="chip-row"><span class="chip">Next.js</span><span class="chip">TypeScript</span></div>
-        </article>
-        <article class="project-card">
-          <h3>Multilingual Translator</h3>
-          <p class="proj-desc">Translation application using the pretrained NLLB-200 model. This is a model-integration project, not a model trained from scratch.</p>
-          <div class="chip-row"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">NLLB-200</span></div>
-        </article>
-        <article class="project-card">
-          <h3>NovaCalc</h3>
-          <p class="proj-desc">Scientific calculator with a controlled expression evaluator for mathematical operations.</p>
-          <div class="chip-row"><span class="chip">Scientific computing</span><span class="chip">Expression evaluation</span></div>
-        </article>
-        <article class="project-card">
-          <h3>Weather Forecast App</h3>
-          <p class="proj-desc">Weather application that retrieves current conditions and forecast information through public APIs.</p>
-          <div class="chip-row"><span class="chip">Python</span><span class="chip">Public APIs</span></div>
-        </article>
+      <div class="table-wrap" role="region"
+           aria-label="CloudTrace Lab example results" tabindex="0">
+        <table>
+          <caption>Single-run simulation results</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Successful requests</th><td>298 / 300 (99.3%)</td></tr>
+            <tr><th scope="row">p50 latency</th><td>3.32 s</td></tr>
+            <tr><th scope="row">p95 latency</th><td>6.05 s</td></tr>
+            <tr><th scope="row">p99 latency</th><td>6.26 s</td></tr>
+            <tr><th scope="row">Multiple-attempt requests</th><td>24</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <p class="disclosure-note">
-        <strong>Development disclosure:</strong> Except for CloudTrace Lab, the projects listed above were built
-        with AI coding assistance. I review, test and validate generated code; the skills section distinguishes
-        my independent programming foundation from AI-assisted technologies.
+      <p class="scope-note">
+        These results illustrate behaviour under the configured simulation.
+        They do not represent a comparative benchmark or production performance claim.
       </p>
-    </section>
+    </div>
+
+    <div class="chip-row" aria-label="CloudTrace Lab technologies">
+      <span class="chip">Python</span>
+      <span class="chip">Gradio</span>
+      <span class="chip">NumPy</span>
+      <span class="chip">Pandas</span>
+      <span class="chip">Plotly</span>
+      <span class="chip">Hugging Face Spaces</span>
+    </div>
+  </article>
+
+  <!-- CYBERSECURITY PROJECT -->
+  <article class="project-card featured-project">
+    <p class="project-category">02 / Cybersecurity · Multilingual Analysis · Visual Computing</p>
+
+    <div class="project-top">
+      <h3>ScamShield AI: Multilingual Cybersecurity Awareness Platform</h3>
+      <a href="https://github.com/nisar-ai/ScamShield-AI"
+         target="_blank" rel="noopener noreferrer" class="proj-link">
+        Source code ↗
+      </a>
+    </div>
+
+    <p class="proj-desc">
+      Developed a Flask-based platform for analysing suspicious messages, URLs and QR codes
+      using rule-based NLP and heuristic threat detection for English and Roman Urdu.
+      It provides explainable risk assessments and safety recommendations.
+    </p>
+
+    <ul class="detail-list">
+      <li>Implemented passive URL inspection to identify suspicious URL structures without visiting target websites.</li>
+      <li>Integrated local QR decoding with OpenCV and subsequent destination URL analysis.</li>
+      <li>Built an analytics dashboard with risk distribution, activity trends and persistent analysis history.</li>
+      <li>Implemented SQLite persistence and a PostgreSQL migration workflow.</li>
+      <li>Added input validation and developed 64 automated tests, all passing.</li>
+    </ul>
+
+    <p class="scope-note standalone-note">
+      Development status: locally developed and tested; public deployment is not currently claimed.
+    </p>
+
+    <div class="chip-row">
+      <span class="chip">Python</span>
+      <span class="chip">Flask</span>
+      <span class="chip">SQLite</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">OpenCV</span>
+      <span class="chip">Chart.js</span>
+      <span class="chip">Bootstrap 5</span>
+      <span class="chip">Automated Testing</span>
+    </div>
+  </article>
+
+  <!-- RATE LIMITER -->
+  <article class="project-card featured-project">
+    <p class="project-category">03 / Distributed Systems Concepts · Serverless · API Engineering</p>
+
+    <div class="project-top">
+      <h3>Token Bucket Rate Limiter with Live Traffic Simulator</h3>
+    </div>
+
+    <p class="proj-desc">
+      Built an AI-assisted serverless token-bucket rate-limiting demonstration
+      to explore request admission, burst handling and traffic control.
+    </p>
+
+    <ul class="detail-list">
+      <li>Implemented token refill and burst-capacity handling for incoming requests.</li>
+      <li>Applied request admission logic and HTTP 429 responses when capacity is exhausted.</li>
+      <li>Developed a live traffic simulator with throttling visualisation and timestamped event logs.</li>
+      <li>Integrated Netlify Functions with Git-based continuous deployment.</li>
+    </ul>
+
+    <p class="scope-note standalone-note">
+      Scope: demonstration of rate-limiting behaviour, not globally consistent enforcement
+      across independent serverless instances.
+    </p>
+
+    <div class="chip-row">
+      <span class="chip">JavaScript</span>
+      <span class="chip">Netlify Functions</span>
+      <span class="chip">Serverless</span>
+      <span class="chip">REST APIs</span>
+      <span class="chip">HTTP 429</span>
+    </div>
+  </article>
+
+  <!-- DATABASE PROJECT -->
+  <article class="project-card featured-project">
+    <p class="project-category">04 / Database Engineering · Relational Modelling · Web Application</p>
+
+    <div class="project-top">
+      <h3>MediTrack: Hospital Management System</h3>
+    </div>
+
+    <p class="project-subtitle">Oracle database and Flask university project</p>
+
+    <p class="proj-desc">
+      Designed a relational hospital-management database and developed a Flask application
+      for managing patient records and hospital workflows.
+    </p>
+
+    <ul class="detail-list">
+      <li>Designed 15 interconnected Oracle tables with constraints and foreign-key relationships.</li>
+      <li>Implemented views, stored procedures, functions and triggers for database operations and integrity.</li>
+      <li>Integrated Flask with Oracle Database 21c XE using python-oracledb.</li>
+      <li>Developed patient, doctor, appointment, prescription, inventory, ward, admission and billing workflows.</li>
+      <li>Added password hashing, session management, role-based access restrictions and CSRF protection.</li>
+      <li>Configured database export and backup using Oracle Data Pump.</li>
+    </ul>
+
+    <p class="scope-note standalone-note">
+      Developed and tested locally as a university project; not presented as a deployed hospital production system.
+    </p>
+
+    <div class="chip-row">
+      <span class="chip">Oracle Database 21c XE</span>
+      <span class="chip">Oracle SQL</span>
+      <span class="chip">PL/SQL</span>
+      <span class="chip">Flask</span>
+      <span class="chip">python-oracledb</span>
+      <span class="chip">Bootstrap 5.3</span>
+      <span class="chip">CSRF Protection</span>
+    </div>
+  </article>
+
+  <!-- UNICORE -->
+  <article class="project-card featured-project">
+    <p class="project-category">05 / Database Systems · SQL Learning · Transaction Management</p>
+
+    <div class="project-top">
+      <h3>UniCore: Interactive Oracle SQL Learning Platform</h3>
+    </div>
+
+    <p class="project-subtitle">Browser-based SQL practice environment</p>
+
+    <p class="proj-desc">
+      Developed a Flask application integrated with Oracle Database 21c XE,
+      enabling students to practise SQL through a browser-based query console.
+    </p>
+
+    <ul class="detail-list">
+      <li>Supported SELECT, INSERT, UPDATE, DELETE, DDL, COMMIT, ROLLBACK and SAVEPOINT operations.</li>
+      <li>Implemented persistent database connections for multi-statement transaction management.</li>
+      <li>Added query validation, administrative-operation restrictions, dynamic result tables and SQL error handling.</li>
+      <li>Built a university dashboard with student, course, department and instructor statistics and student record management.</li>
+    </ul>
+
+    <div class="chip-row">
+      <span class="chip">Python</span>
+      <span class="chip">Flask</span>
+      <span class="chip">Oracle Database 21c XE</span>
+      <span class="chip">Oracle SQL</span>
+      <span class="chip">Transactions</span>
+    </div>
+  </article>
+
+  <!-- ADDITIONAL PROJECTS -->
+  <div class="project-grid">
+
+    <article class="project-card">
+      <p class="project-category">AI Application · Web Development</p>
+      <h3>UniBot Next</h3>
+      <p class="proj-desc">
+        AI-assisted university admissions chatbot with server-side API handling
+        and environment-based secret management.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Next.js</span>
+        <span class="chip">React</span>
+        <span class="chip">Groq API</span>
+        <span class="chip">Tailwind CSS</span>
+      </div>
+    </article>
+
+    <article class="project-card in-progress">
+      <p class="progress-label">In development</p>
+      <p class="project-category">Multilingual Application · Planning Tools</p>
+      <h3>GlobalVisa Flow</h3>
+      <p class="proj-desc">
+        Visa-planning application with document checklists and estimated
+        costs and timelines.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Next.js</span>
+        <span class="chip">TypeScript</span>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <p class="project-category">Natural Language Processing · Model Integration</p>
+      <h3>Multilingual Translator</h3>
+      <p class="proj-desc">
+        Translation application integrating the pretrained NLLB-200 model.
+        The model is integrated, not trained from scratch.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Python</span>
+        <span class="chip">Streamlit</span>
+        <span class="chip">NLLB-200</span>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <p class="project-category">Scientific Computing</p>
+      <h3>NovaCalc</h3>
+      <p class="proj-desc">
+        Scientific calculator with a controlled expression evaluator
+        for mathematical operations.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Scientific Computing</span>
+        <span class="chip">Expression Evaluation</span>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <p class="project-category">API Integration · Data Retrieval</p>
+      <h3>Weather Forecast App</h3>
+      <p class="proj-desc">
+        Weather application retrieving current conditions and forecast
+        information through public APIs.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Python</span>
+        <span class="chip">Public APIs</span>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="disclosure-note">
+    <strong>Development disclosure:</strong>
+    CloudTrace Lab was independently developed. Other listed projects involved AI coding
+    assistance; generated code was reviewed and tested as part of the development process.
+    Project descriptions distinguish implementation work from production deployment.
+  </p>
+</section>
 
     <!-- RESEARCH -->
     <section id="research" aria-labelledby="research-title">
