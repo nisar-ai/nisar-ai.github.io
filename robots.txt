@@ -1,4 +1,5 @@
 User-Agent: *
 Allow: /
+Disallow: /*index.txt$
 
 Sitemap: https://nisar-ai.github.io/sitemap.xml
